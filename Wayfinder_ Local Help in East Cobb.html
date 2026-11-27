@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wayfinder: Local Help in East Cobb</title>
+<style>
+:root{--bg:#f9ead5;--surface:#fffaf1;--ink:#0f2742;--deep:#0f2742;--muted:#4d5b72;--line:#e6d0b0;--brand:#1456a0;--onbrand:#fff;--signal:#ffbf47;--onsignal:#0f2742;
+--c-food:#a34100;--c-health:#a1264a;--c-housing:#1456a0;--c-learn:#5b3fa0;--c-jobs:#0b6e5c;--c-family:#7a5200;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1624;--surface:#132338;--ink:#eaf1fa;--deep:#070f1a;--muted:#a9b8cb;--line:#2b4260;--brand:#7db4f5;--onbrand:#0b1624;
+--c-food:#ffb27a;--c-health:#ff9db9;--c-housing:#8ec1ff;--c-learn:#c5b3ff;--c-jobs:#6fe0c3;--c-family:#f2cf7a}}
+:root[data-theme="dark"]{--bg:#0b1624;--surface:#132338;--ink:#eaf1fa;--deep:#070f1a;--muted:#a9b8cb;--line:#2b4260;--brand:#7db4f5;--onbrand:#0b1624;
+--c-food:#ffb27a;--c-health:#ff9db9;--c-housing:#8ec1ff;--c-learn:#c5b3ff;--c-jobs:#6fe0c3;--c-family:#f2cf7a}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
+.skip{position:absolute;left:-999px;top:0;background:var(--signal);color:var(--onsignal);padding:.6rem 1rem;z-index:100}
+.skip:focus{left:8px;top:8px}
+header.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;align-items:center;gap:1rem;padding:.6rem 1.25rem;flex-wrap:wrap}
+.logo{font:700 1.2rem Georgia,serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--signal);color:#0f2742;font-style:normal;font-weight:800}
+nav{margin-left:auto;display:flex;gap:.25rem;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:.45rem .8rem;border-radius:6px}
+nav a:hover{background:rgba(255,255,255,.15)}
+button{font:inherit;cursor:pointer}
+.tbtn{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:6px;padding:.4rem .8rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+.hero{background:var(--deep);color:#fff;padding:3rem 0 3.5rem}
+.hero h1{font-size:clamp(2rem,5.5vw,3.4rem);max-width:16ch}
+.hero p{max-width:52ch;color:#d5e1f0;margin:1rem 0 1.5rem}
+.sign{display:flex;gap:.5rem;background:var(--signal);padding:.6rem;border-radius:10px;max-width:640px;position:relative}
+.sign input{flex:1;min-width:0;font:inherit;padding:.8rem 1rem;border:2px solid #0f2742;border-radius:6px;background:#fff;color:#0f2742}
+.sign button{background:#0f2742;color:#fff;border:0;border-radius:6px;padding:0 1.2rem;font-weight:700}
+.needs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.needs button{background:transparent;color:#fff;border:1.5px solid #8fb0d8;border-radius:999px;padding:.35rem .9rem}
+.needs button:hover{background:rgba(255,255,255,.14)}
+section{padding:2.5rem 0}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);margin-bottom:.4rem}
+.lead{color:var(--muted);margin:0 0 1.5rem;max-width:60ch}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:2rem;align-items:start}
+.filters{position:sticky;top:76px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.filters h3{font-size:1.05rem;margin-bottom:.6rem}
+.filters button{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:none;border:0;border-left:5px solid var(--cc,var(--line));padding:.5rem .6rem;margin:.15rem 0;color:var(--ink);border-radius:0 6px 6px 0}
+.filters button:hover{background:var(--bg)}
+.filters button[aria-pressed="true"]{background:var(--deep);color:#fff}
+.filters .n{margin-left:auto;font-size:.85rem;opacity:.8}
+.saved-t{margin-top:.8rem;border-top:1px solid var(--line);padding-top:.8rem}
+.status{font-weight:600;margin:0 0 1rem}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.item{background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--cc);border-radius:4px 10px 10px 4px;padding:1rem 1.2rem;display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem}
+.item h3{font-size:1.25rem}
+.tag{display:inline-block;font-size:.85rem;font-weight:700;color:var(--cc);margin-bottom:.15rem}
+.item p{margin:.3rem 0;color:var(--muted)}
+.meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:.95rem;margin-top:.3rem}
+.meta b{font-weight:700}
+.save{align-self:start;background:var(--surface);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:.4rem .75rem;min-height:44px}
+.save[aria-pressed="true"]{background:var(--signal);color:#0f2742;border-color:#0f2742}
+.empty{background:var(--surface);border:2px dashed var(--line);border-radius:10px;padding:1.5rem}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;list-style:none;padding:0;margin:0}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;gap:1rem;padding:1rem}
+.date{flex:none;width:64px;text-align:center;background:var(--deep);color:#fff;border-radius:8px;padding:.4rem 0;font-weight:700;line-height:1.2}
+.date span{display:block;font:700 1.7rem Georgia,serif;color:var(--signal)}
+.ev h3{font-size:1.1rem}
+.ev p{margin:.2rem 0 0;color:var(--muted);font-size:.95rem}
+.formbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem;display:grid;gap:1rem;max-width:640px}
+label{font-weight:700;display:block;margin-bottom:.25rem}
+input,select,textarea{width:100%;font:inherit;padding:.65rem .8rem;border:1.5px solid var(--muted);border-radius:6px;background:var(--bg);color:var(--ink)}
+.btn{background:var(--brand);color:var(--onbrand);border:0;border-radius:6px;padding:.8rem 1.3rem;font-weight:700;justify-self:start}
+.err{color:#b00020;font-weight:600;min-height:1.2em;margin:.2rem 0 0}
+:root[data-theme="dark"] .err{color:#ff9aa8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#ff9aa8}}
+.ok{background:#e1f5ea;color:#0b4a2e;border:1px solid #0b6e5c;border-radius:6px;padding:.7rem 1rem;font-weight:600}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.2rem;margin-bottom:.8rem}
+summary{font-weight:700;cursor:pointer}
+details ul{margin:.6rem 0 0;padding-left:1.2rem}
+.sw{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}
+.sw span{padding:.35rem .7rem;border-radius:6px;font-size:.9rem;font-weight:600}
+.calbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:1rem;max-width:720px;margin-bottom:1.5rem}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.6rem}
+.calhead h3{font-size:1.35rem;text-align:center}
+.calhead button{min-width:44px;min-height:44px;background:var(--deep);color:#fff;border:0;border-radius:6px;font-size:1.4rem;line-height:1}
+.calhead button:disabled{opacity:.35;cursor:not-allowed}
+table.cal{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;text-align:center}
+.cal th{font-size:.85rem;color:var(--muted);font-weight:700;padding:.2rem 0}
+.cal td{padding:0}
+.cal td>*{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:8px;font:inherit;border:2px solid transparent}
+.cal td>span{color:var(--ink)}
+.cal .has{background:var(--surface);color:var(--ink);font-weight:700;border-color:var(--line);cursor:pointer;gap:3px}
+.cal .has:hover{border-color:var(--ink)}
+.cal .has[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--signal)}
+.dots{display:flex;gap:3px;justify-content:center;flex-wrap:wrap}
+.dots i{display:block;width:8px;height:8px;border-radius:50%;background:var(--dc);box-shadow:0 0 0 1.5px var(--surface)}
+.cal .has[aria-pressed="true"] .dots i{box-shadow:0 0 0 1.5px #fff}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.8rem 0 0;padding:0;font-size:.9rem}
+.legend li{display:flex;align-items:center;gap:.4rem}
+.legend i{display:block;width:10px;height:10px;border-radius:50%;background:var(--dc)}
+.ev{border-left:8px solid var(--cc,var(--line))}
+.cal .today{border-color:var(--brand);font-weight:700}
+.evhead{font-size:1.3rem;margin-bottom:.8rem}
+.evclear{margin-left:.6rem;background:none;border:0;color:var(--brand);text-decoration:underline;font:inherit;font-size:.95rem;padding:.3rem}
+.ev .when{font-size:.9rem;font-weight:700;color:var(--brand);margin:0 0 .1rem}
+.qhint{margin:.6rem 0 0;color:#d5e1f0;min-height:1.5em;font-size:.95rem}
+.evres{margin-bottom:1.2rem}
+.evt{font-size:1.25rem;margin:0 0 .7rem}
+.evt:empty{display:none}
+.cal-go{margin-top:.2rem;background:none;border:0;color:var(--brand);text-decoration:underline;padding:.5rem 0;min-height:44px;font:inherit;text-align:left}
+.sres{background:var(--surface);color:var(--ink);border-radius:10px;padding:1rem 1.2rem 1.2rem;margin-top:1rem;max-width:960px;text-align:left}
+.sres[hidden]{display:none}
+.sres-h{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1rem;font-weight:700;margin:0 0 .9rem}
+.sres .sres-h .evclear{margin-left:0}
+.hero .sres p{max-width:none;color:var(--muted);margin:.3rem 0}
+.hero .sres p.when{color:var(--brand);margin:0 0 .1rem}
+.sres .events{margin-bottom:1.1rem}
+.sres .list{margin-bottom:.5rem}
+.vh{position:absolute;left:-999px;width:1px;height:1px;overflow:hidden}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;margin:0;padding:.3rem;list-style:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.35);text-align:left}
+.sugg[hidden]{display:none}
+.sugg li{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px;padding:.4rem .8rem;border-radius:6px;cursor:pointer}
+.sugg li b{font-weight:800}
+.sugg li small{font-size:.8rem;color:var(--muted);flex:none}
+.sugg li:hover,.sugg li[aria-selected="true"]{background:var(--deep);color:#fff}
+.sugg li:hover small,.sugg li[aria-selected="true"] small{color:#d5e1f0}
+.dlg{border:0;border-radius:12px;padding:0;width:min(560px,calc(100% - 2rem));max-height:calc(100% - 2rem);overflow:auto;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.dlg::backdrop{background:rgba(7,15,26,.72)}
+.dlg-in{padding:1.5rem 1.5rem 1.3rem}
+.dlg h2{font-size:1.6rem;margin:.2rem 2.6rem .5rem 0}
+.dlg p{margin:.4rem 0}
+.dlg-x{position:absolute;top:.6rem;right:.6rem;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:1.6rem;line-height:1}
+.dlg dl{margin:1rem 0;display:grid;gap:.5rem}
+.dlg dl div{display:grid;grid-template-columns:5rem 1fr;gap:.5rem}
+.dlg dt{font-weight:700;color:var(--muted)}
+.dlg dd{margin:0}
+.dlg .tip{background:var(--bg);border-left:5px solid var(--cc);border-radius:4px 8px 8px 4px;padding:.7rem 1rem;margin:1rem 0}
+.dlg .row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.btn2{background:var(--surface);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:.8rem 1.3rem;font-weight:700}
+.evbtns{display:flex;flex-wrap:wrap;gap:.1rem 1rem;align-items:center;margin-top:.3rem}
+.ev-open{background:var(--brand);color:var(--onbrand);border:0;border-radius:6px;padding:.5rem .9rem;min-height:44px;font-weight:700}
+.ev[data-id]{cursor:pointer}
+.ev[data-id]:hover{box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.dlg ul{margin:.3rem 0 .8rem;padding-left:1.2rem}
+.dlg h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.dlg .evlist{list-style:none;padding:0;margin:.3rem 0 0}
+.dlg .evlist .evclear{margin:0;padding:.5rem 0;min-height:44px;text-align:left}
+.item[data-rid]{cursor:pointer}
+.item[data-rid]:hover{box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.badge{display:inline-block;background:var(--signal);color:#0f2742;font-weight:700;font-size:.85rem;border-radius:999px;padding:.1rem .7rem;margin:.2rem 0}
+.su-when{color:var(--muted)}
+.su-hint{font-size:.9rem;color:var(--muted)}
+.su-form{display:grid;gap:.9rem;margin-top:1rem}
+.dlg h2:focus{outline:none}
+.dlg .ok{margin-top:.8rem}
+.res-su{min-height:44px}
+.meta a,.dlg dd{overflow-wrap:anywhere}
+.monthnote{background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--signal);border-radius:4px 10px 10px 4px;padding:.7rem 1rem;margin:0 0 1.5rem;max-width:60ch}
+footer{background:var(--deep);color:#d5e1f0;padding:2rem 0;font-size:.95rem}
+footer a{color:#fff}
+@media (max-width:760px){.layout{grid-template-columns:1fr}.filters{position:static}.filters .cats{display:flex;flex-wrap:wrap;gap:.3rem}.filters .cats button{width:auto}nav{margin-left:0}.item{grid-template-columns:1fr}.save{justify-self:start}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <a class="logo" href="#top"><i aria-hidden="true">W</i>Wayfinder</a>
+  <nav aria-label="Main">
+    <a href="#find">Find help</a><a href="#events">Calendar</a><a href="#suggest">Add a resource</a><a href="#about">About this site</a>
+  </nav>
+  <button class="tbtn" id="theme" aria-pressed="false">Dark mode</button>
+</header>
+
+<main id="main">
+<div class="hero" id="top"><div class="wrap">
+  <h1>Find local help, close to home.</h1>
+  <p>Food, health care, housing, classes, jobs and family support in East Cobb. Search by what you need, or pick a topic.</p>
+  <form class="sign" role="search" id="sform">
+    <label for="q" style="position:absolute;left:-999px">Search resources</label>
+    <input id="q" type="search" placeholder="Try “food”, “flu shot”, or “tutoring”" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" aria-haspopup="listbox">
+    <ul class="sugg" id="sugg" role="listbox" aria-label="Search suggestions" hidden></ul>
+    <div class="vh" id="sgstat" role="status" aria-live="polite"></div>
+    <button type="submit">Search</button>
+  </form>
+  <div class="sres" id="sres" hidden></div>
+  <div class="needs" role="group" aria-label="Common needs">
+    <button data-cat="food">I need food</button><button data-cat="health">I need a doctor</button><button data-cat="housing">I need housing help</button><button data-cat="jobs">I need a job</button>
+  </div>
+</div></div>
+
+<section id="find"><div class="wrap">
+  <h2>Community resources</h2>
+  <p class="lead">Every listing is free or low cost. Save the ones you want to come back to; they stay on this device.</p>
+  <p class="monthnote" id="monthnote" role="note"></p>
+  <div class="layout">
+    <aside class="filters" aria-label="Filter resources">
+      <h3>Topics</h3>
+      <div class="cats" id="cats"></div>
+      <div class="saved-t"><button id="savedBtn" aria-pressed="false" style="--cc:var(--signal)">Saved <span class="n" id="savedN">0</span></button></div>
+    </aside>
+    <div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <ul class="list" id="list"></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="events" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Events calendar</h2>
+  <p class="lead">Free events open to all East Cobb residents. Days with an event are marked; select one to see the details.</p>
+  <div class="calbox">
+    <div class="calhead">
+      <button type="button" id="prevM" aria-label="Previous month">‹</button>
+      <h3 id="calTitle" aria-live="polite"></h3>
+      <button type="button" id="nextM" aria-label="Next month">›</button>
+    </div>
+    <table class="cal">
+      <thead><tr><th scope="col" abbr="Sunday">Sun</th><th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th></tr></thead>
+      <tbody id="calBody"></tbody>
+    </table>
+    <ul class="legend" id="legend" aria-label="Event topics"></ul>
+  </div>
+  <h3 id="evHead" class="evhead" aria-live="polite"></h3>
+  <ul class="events" id="evlist"></ul>
+</div></section>
+
+<section id="suggest"><div class="wrap">
+  <h2>Know a resource we’re missing?</h2>
+  <p class="lead">Tell us about it and we’ll add it to the directory after a quick check.</p>
+  <form class="formbox" id="rform" novalidate>
+    <div><label for="f-name">Organization name</label><input id="f-name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+    <div><label for="f-cat">Topic</label><select id="f-cat"></select></div>
+    <div><label for="f-desc">What do they offer?</label><textarea id="f-desc" rows="3" required aria-describedby="e-desc"></textarea><p class="err" id="e-desc"></p></div>
+    <div><label for="f-mail">Your email (so we can follow up)</label><input id="f-mail" type="email" required aria-describedby="e-mail"><p class="err" id="e-mail"></p></div>
+    <button class="btn" type="submit">Send suggestion</button>
+    <div id="f-ok" role="status" aria-live="polite"></div>
+  </form>
+</div></section>
+
+<section id="about" style="background:var(--surface);border-top:1px solid var(--line)"><div class="wrap">
+  <h2>About this site</h2>
+  <p class="lead">Design decisions, accessibility checks and success metrics for the FBLA Website Design judges.</p>
+  <details open><summary>Who it’s for and why it’s built this way</summary><ul>
+    <li>Audience: East Cobb residents who need help quickly, often on a phone. The search bar is the first thing on the page.</li>
+    <li>Topics use plain words (“I need food”) instead of agency names, so people find help without knowing who provides it.</li>
+    <li>Each topic has a color plus a text label, so color is never the only signal.</li></ul></details>
+  <details><summary>Accessibility</summary><ul>
+    <li>Skip link, keyboard-only navigation, visible focus ring, semantic headings and landmarks.</li>
+    <li>Text contrast is at least 4.5:1 in both light and dark modes (WCAG 2.1 AA). Tap targets are at least 44 px.</li>
+    <li>Results announce their count to screen readers. Form errors are written in words next to each field.</li>
+    <li>Respects the device’s dark mode and reduced-motion settings.</li></ul>
+    <div class="sw" aria-label="Palette"><span style="background:#0f2742;color:#fff">Navy #0F2742</span><span style="background:#ffbf47;color:#0f2742">Marigold #FFBF47</span><span style="background:#1456a0;color:#fff">Sign blue #1456A0</span><span style="background:#f9ead5;color:#0f2742;border:1px solid #e6d0b0">Apricot sand #F9EAD5</span></div></details>
+  <details><summary>Success metrics (industry terms)</summary><ul>
+    <li>Task completion rate: can a new visitor find and save a resource in under 30 seconds? Goal 90%+.</li>
+    <li>Bounce rate and average session duration from analytics after launch.</li>
+    <li>Search-to-click conversion: share of searches that open or save a listing.</li>
+    <li>Lighthouse scores for Accessibility, Performance and Best Practices. Goal 90+.</li>
+    <li>Cross-device testing: phone, tablet and laptop; Chrome, Safari and Firefox.</li></ul></details>
+  <details><summary>Sources and credits</summary><ul>
+    <li>All organizations, phone numbers, email addresses and street addresses shown are sample data. Replace them with real, verified local listings and cite each source here.</li>
+    <li>Fonts: Georgia and the visitor’s system font. No external images or logos are used.</li>
+    <li>Accessibility guidance: W3C Web Content Accessibility Guidelines (WCAG) 2.1.</li></ul></details>
+</div></section>
+<dialog id="evdlg" class="dlg" aria-labelledby="evdT"></dialog>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>Wayfinder</strong> – a student project for FBLA Website Design, serving East Cobb, Georgia.</p>
+  <p><a href="#top">Back to top</a></p>
+</div></footer>
+
+<script>
+var CATS={food:{n:"Food",c:"--c-food"},health:{n:"Health",c:"--c-health"},housing:{n:"Housing",c:"--c-housing"},learn:{n:"Learning",c:"--c-learn"},jobs:{n:"Jobs",c:"--c-jobs"},family:{n:"Family & seniors",c:"--c-family"}};
+var DATA=[
+{id:1,cat:"food",name:"East Cobb Food Pantry",d:"Free groceries every week. No ID or proof of income needed.",a:"120 Johnson Ferry Road",p:"770-971-4263",h:"Tue & Thu, 10 am–2 pm"},
+{id:2,cat:"food",name:"Neighbors’ Table Community Meals",d:"A hot dinner each Wednesday. Everyone is welcome.",a:"45 Sandy Plains Road",p:"678-540-1827",h:"Wed, 5–7 pm"},
+{id:3,cat:"health",name:"East Cobb Free Clinic",d:"Primary care, vaccines and basic screenings for uninsured adults.",a:"800 Roswell Road",p:"770-509-3346",h:"Mon–Fri, 9 am–4 pm"},
+{id:4,cat:"health",name:"Open Door Counseling",d:"Sliding-scale talk therapy for teens and adults.",a:"22 Providence Road",p:"770-392-7158",h:"Mon–Sat, by appointment"},
+{id:5,cat:"housing",name:"Home Again Rent Help",d:"Short-term rent and utility assistance, plus help with landlord questions.",a:"300 Lower Roswell Road, Suite B",p:"770-825-0491",h:"Mon–Thu, 9 am–3 pm"},
+{id:6,cat:"housing",name:"Safe Harbor Shelter",d:"Emergency beds for individuals and families, with case managers on site.",a:"9 Shallowford Road",p:"770-422-6035",h:"Open 24 hours"},
+{id:7,cat:"learn",name:"East Cobb Community Library",d:"Free tutoring, computer access, GED classes and English conversation groups.",a:"1 Post Oak Tritt Road",p:"770-989-2214",h:"Mon–Sat, 9 am–7 pm"},
+{id:8,cat:"learn",name:"Bright Futures Tutoring",d:"Free homework help for grades K–12, led by trained volunteers.",a:"60 Woodlawn Drive",p:"404-618-7390",h:"Mon–Thu, 3:30–6 pm"},
+{id:9,cat:"jobs",name:"Career Connect Center",d:"Résumé help, mock interviews and job listings from local employers.",a:"210 Piedmont Road",p:"770-565-8842",h:"Mon–Fri, 8:30 am–4:30 pm"},
+{id:10,cat:"jobs",name:"Skills Bridge Training",d:"Free short courses in construction, health care and IT.",a:"15 Terrell Mill Road",p:"770-311-9406",h:"Classes start monthly"},
+{id:11,cat:"family",name:"Golden Years Senior Center",d:"Lunch, exercise classes, rides to appointments and tech help for seniors.",a:"75 Powers Ferry Road",p:"770-928-1573",h:"Mon–Fri, 8 am–4 pm"},
+{id:12,cat:"family",name:"Little Steps Family Hub",d:"Playgroups, diaper bank and parenting classes for families with young children.",a:"33 Johnson Ferry Road",p:"470-756-2289",h:"Tue–Sat, 9 am–1 pm"}];
+var EMAIL={"East Cobb Food Pantry":"info@eastcobbfoodpantry.org","Neighbors’ Table Community Meals":"hello@neighborstablecobb.org","East Cobb Free Clinic":"contact@eastcobbfreeclinic.org","Open Door Counseling":"care@opendoorcobb.org","Home Again Rent Help":"help@homeagainrenthelp.org","Safe Harbor Shelter":"intake@safeharborcobb.org","East Cobb Community Library":"info@eastcobblibrary.org","Bright Futures Tutoring":"tutors@brightfuturescobb.org","Career Connect Center":"jobs@careerconnectcobb.org","Skills Bridge Training":"enroll@skillsbridgetraining.org","Golden Years Senior Center":"info@goldenyearscobb.org","Little Steps Family Hub":"hello@littlestepsfamilyhub.org"};
+DATA.forEach(function(r){r.e=EMAIL[r.name]||""});
+var EVENTS=[
+{y:2026,mo:10,m:"Nov",d:21,t:"Free Flu Shot Clinic",w:"East Cobb Free Clinic, 10 am–2 pm"},
+{y:2026,mo:10,m:"Nov",d:24,t:"Holiday Food Drive Pickup",w:"East Cobb Food Pantry, 9 am–1 pm"},
+{y:2026,mo:11,m:"Dec",d:3,t:"Résumé Workshop",w:"Career Connect Center, 6 pm"},
+{y:2026,mo:11,m:"Dec",d:7,t:"Winter Coat Giveaway",w:"Little Steps Family Hub, 10 am–3 pm"},
+{y:2026,mo:11,m:"Dec",d:12,t:"Volunteer Orientation",w:"East Cobb Community Library, 11 am"},
+{y:2027,mo:0,m:"Jan",d:9,t:"Free Tax Help Kickoff",w:"Home Again Rent Help, 9 am–1 pm"},
+{y:2026,mo:10,m:"Nov",d:18,t:"Community Dinner Night",w:"Neighbors’ Table Community Meals, 5–7 pm"},
+{y:2026,mo:10,m:"Nov",d:19,t:"Tutoring Open House",w:"Bright Futures Tutoring, 3:30–6 pm"},
+{y:2026,mo:10,m:"Nov",d:23,t:"Senior Tech Help Day",w:"Golden Years Senior Center, 10 am–12 pm"},
+{y:2026,mo:10,m:"Nov",d:26,t:"Thanksgiving Day Meal",w:"Safe Harbor Shelter, 12–3 pm"},
+{y:2026,mo:11,m:"Dec",d:1,t:"Stress Less Workshop",w:"Open Door Counseling, 6 pm"},
+{y:2026,mo:11,m:"Dec",d:5,t:"Free Training Info Session",w:"Skills Bridge Training, 10 am"},
+{y:2026,mo:11,m:"Dec",d:9,t:"Renters’ Rights Workshop",w:"Home Again Rent Help, 1 pm"},
+{y:2026,mo:11,m:"Dec",d:10,t:"Toy Drive Drop-Off",w:"Little Steps Family Hub, 9 am–1 pm"},
+{y:2026,mo:11,m:"Dec",d:15,t:"Local Job Fair",w:"Career Connect Center, 10 am–2 pm"},
+{y:2026,mo:11,m:"Dec",d:15,t:"Interview Practice Hour",w:"Career Connect Center, 3–4 pm"},
+{y:2026,mo:11,m:"Dec",d:18,t:"Holiday Family Craft Night",w:"East Cobb Community Library, 4 pm"},
+{y:2026,mo:11,m:"Dec",d:19,t:"Free Health Screening Day",w:"East Cobb Free Clinic, 9 am–12 pm"},
+{y:2027,mo:0,m:"Jan",d:5,t:"Winter Blanket Drive",w:"Safe Harbor Shelter, 10 am–2 pm"},
+{y:2027,mo:0,m:"Jan",d:14,t:"GED Info Night",w:"East Cobb Community Library, 6 pm"},
+{y:2027,mo:0,m:"Jan",d:21,t:"Free Blood Pressure Checks",w:"Golden Years Senior Center, 10 am"},
+{y:2026,mo:10,m:"Nov",d:21,t:"Family Story Time",w:"East Cobb Community Library, 11 am"},
+{y:2026,mo:10,m:"Nov",d:24,t:"Utility Assistance Sign-Up",w:"Home Again Rent Help, 1–3 pm"},
+{y:2026,mo:11,m:"Dec",d:3,t:"Senior Holiday Lunch",w:"Golden Years Senior Center, 12 pm"},
+{y:2026,mo:11,m:"Dec",d:3,t:"Open Door Support Group",w:"Open Door Counseling, 5 pm"},
+{y:2026,mo:11,m:"Dec",d:7,t:"Senior Winter Safety Talk",w:"Golden Years Senior Center, 1 pm"},
+{y:2026,mo:11,m:"Dec",d:12,t:"Free Holiday Family Photos",w:"Little Steps Family Hub, 10 am"},
+{y:2026,mo:11,m:"Dec",d:12,t:"Donation Sort Day",w:"Safe Harbor Shelter, 9 am"},
+{y:2026,mo:11,m:"Dec",d:19,t:"Holiday Toy Giveaway",w:"Little Steps Family Hub, 10 am–1 pm"},
+{y:2027,mo:0,m:"Jan",d:9,t:"Free Haircuts & Care Kits",w:"Safe Harbor Shelter, 11 am"},
+{y:2027,mo:0,m:"Jan",d:9,t:"Family Reading Morning",w:"East Cobb Community Library, 10 am"},
+{y:2027,mo:0,m:"Jan",d:14,t:"Volunteer Tutor Training",w:"Bright Futures Tutoring, 4 pm"},
+{y:2026,mo:10,m:"Nov",d:20,t:"Kids’ Fall Craft Hour",w:"Little Steps Family Hub, 10 am"},
+{y:2026,mo:10,m:"Nov",d:25,t:"Pre-Thanksgiving Pie Giveaway",w:"East Cobb Food Pantry, 10 am–1 pm"},
+{y:2026,mo:10,m:"Nov",d:30,t:"Medicare Enrollment Help",w:"Golden Years Senior Center, 10 am"},
+{y:2026,mo:11,m:"Dec",d:2,t:"Healthy Cooking Class",w:"East Cobb Free Clinic, 5:30 pm"},
+{y:2026,mo:11,m:"Dec",d:8,t:"Teen Study Skills Night",w:"Bright Futures Tutoring, 4 pm"},
+{y:2026,mo:11,m:"Dec",d:11,t:"Computer Basics Class",w:"East Cobb Community Library, 2 pm"},
+{y:2026,mo:11,m:"Dec",d:14,t:"Winter Utility Savings Workshop",w:"Home Again Rent Help, 10 am"},
+{y:2026,mo:11,m:"Dec",d:16,t:"Caregiver Support Circle",w:"Open Door Counseling, 6 pm"},
+{y:2026,mo:11,m:"Dec",d:17,t:"Warm Meals & Carols",w:"Neighbors’ Table Community Meals, 5–7 pm"},
+{y:2026,mo:11,m:"Dec",d:22,t:"Holiday Grocery Boxes",w:"East Cobb Food Pantry, 10 am–2 pm"},
+{y:2027,mo:0,m:"Jan",d:7,t:"Free Vaccine Catch-Up Day",w:"East Cobb Free Clinic, 10 am–1 pm"},
+{y:2027,mo:0,m:"Jan",d:12,t:"Intro to Construction Trades",w:"Skills Bridge Training, 10 am"},
+{y:2027,mo:0,m:"Jan",d:16,t:"Parenting Basics Class",w:"Little Steps Family Hub, 10 am"},
+{y:2027,mo:0,m:"Jan",d:19,t:"Résumé Review Drop-In",w:"Career Connect Center, 1–4 pm"},
+{y:2027,mo:0,m:"Jan",d:23,t:"Community Resource Fair",w:"East Cobb Community Library, 10 am–1 pm"},
+{y:2027,mo:1,m:"Feb",d:2,t:"Free Tax Prep Begins",w:"Home Again Rent Help, 9 am"},
+{y:2027,mo:1,m:"Feb",d:6,t:"Winter Warm-Up Soup Day",w:"Safe Harbor Shelter, 11 am"},
+{y:2027,mo:1,m:"Feb",d:11,t:"Senior Exercise Open House",w:"Golden Years Senior Center, 10 am"},
+{y:2027,mo:1,m:"Feb",d:16,t:"Health Care Careers Info Night",w:"Skills Bridge Training, 6 pm"},
+{y:2027,mo:1,m:"Feb",d:20,t:"Winter Clothing Swap",w:"Little Steps Family Hub, 10 am–1 pm"},
+{y:2026,mo:10,m:"Nov",d:28,t:"Holiday Gift Wrapping Station",w:"Little Steps Family Hub, 10 am–2 pm"},
+{y:2026,mo:11,m:"Dec",d:4,t:"Winter Wellness Check-Up Day",w:"East Cobb Free Clinic, 9 am–1 pm"},
+{y:2026,mo:11,m:"Dec",d:21,t:"Holiday Meal Delivery Sign-Up",w:"Golden Years Senior Center, 9 am–12 pm"},
+{y:2026,mo:11,m:"Dec",d:30,t:"New Year Budget Basics",w:"Home Again Rent Help, 11 am"},
+{y:2027,mo:0,m:"Jan",d:4,t:"New Year Job Search Kickoff",w:"Career Connect Center, 6 pm"},
+{y:2027,mo:0,m:"Jan",d:26,t:"English Conversation Circle",w:"East Cobb Community Library, 6 pm"},
+{y:2027,mo:0,m:"Jan",d:28,t:"Free Dental Screening Day",w:"East Cobb Free Clinic, 9 am–1 pm"},
+{y:2027,mo:1,m:"Feb",d:4,t:"Financial Aid Night for Families",w:"Bright Futures Tutoring, 6 pm"},
+{y:2027,mo:1,m:"Feb",d:9,t:"Counseling Open House",w:"Open Door Counseling, 5 pm"},
+{y:2027,mo:1,m:"Feb",d:13,t:"Valentine’s Family Craft Morning",w:"Little Steps Family Hub, 10 am"},
+{y:2027,mo:1,m:"Feb",d:18,t:"IT Careers Taster Session",w:"Skills Bridge Training, 6 pm"},
+{y:2027,mo:1,m:"Feb",d:24,t:"Free Blood Sugar Screening",w:"Golden Years Senior Center, 10 am"},
+{y:2027,mo:0,m:"Jan",d:11,t:"Job Interview Skills Lab",w:"Career Connect Center, 2 pm"},
+{y:2027,mo:0,m:"Jan",d:13,t:"Soup & Conversation Night",w:"Neighbors’ Table Community Meals, 5–7 pm"},
+{y:2027,mo:0,m:"Jan",d:13,t:"New Year Fresh Start Group",w:"Open Door Counseling, 6 pm"},
+{y:2027,mo:0,m:"Jan",d:14,t:"Fresh Produce Pickup Day",w:"East Cobb Food Pantry, 10 am–1 pm"},
+{y:2027,mo:0,m:"Jan",d:18,t:"MLK Day of Service",w:"East Cobb Community Library, 9 am–12 pm"},
+{y:2027,mo:0,m:"Jan",d:20,t:"Rental Assistance Info Session",w:"Home Again Rent Help, 1 pm"},
+{y:2027,mo:0,m:"Jan",d:21,t:"Pantry Volunteer Day",w:"East Cobb Food Pantry, 10 am–2 pm"},
+{y:2027,mo:0,m:"Jan",d:22,t:"Senior Winter Wellness Talk",w:"Golden Years Senior Center, 10 am"},
+{y:2027,mo:0,m:"Jan",d:25,t:"Teen Coping Skills Workshop",w:"Open Door Counseling, 5 pm"},
+{y:2027,mo:0,m:"Jan",d:27,t:"Neighbor Potluck Dinner",w:"Neighbors’ Table Community Meals, 5–7 pm"},
+{y:2027,mo:0,m:"Jan",d:30,t:"Family Fun Morning",w:"Little Steps Family Hub, 10 am–1 pm"}];
+EVENTS.sort(function(a,b){return (a.y*10000+a.mo*100+a.d)-(b.y*10000+b.mo*100+b.d)});
+EVENTS.forEach(function(e){var r=DATA.filter(function(x){return e.w.indexOf(x.name)===0})[0];e.cat=r?r.cat:"family"});
+var DESC={"Free Flu Shot Clinic": ["Get your seasonal flu vaccine from licensed nurses at no cost. Walk-ins are welcome and each shot takes only a few minutes, with no appointment needed.", "Wear a short-sleeved shirt. Bring an insurance card if you have one, but it isn’t required."], "Holiday Food Drive Pickup": ["Pick up a box of groceries for the holidays, including pantry staples and fresh produce when available. Volunteers will help carry boxes to your car.", "No ID or proof of income needed. Bring your own bags if you can."], "Résumé Workshop": ["A hands-on session where career coaches help you write or update your résumé and cover letter. You will leave with a polished draft you can send to employers.", "Bring a laptop or a printed copy of your current résumé if you have one."], "Winter Coat Giveaway": ["Free winter coats, hats and gloves for kids and adults in a range of sizes. Take what you need; there are no forms to fill out.", "Come early for the best selection of sizes."], "Volunteer Orientation": ["New to volunteering? Learn about opportunities with local programs, what the time commitment looks like, and how to sign up for your first shift.", "Teens 14 and up are welcome with a parent or guardian."], "Free Tax Help Kickoff": ["Trained volunteers explain how free tax preparation works this season and help you book an appointment. Find out which documents you need and whether you qualify.", "Bring a photo ID and last year’s return if you have it."], "Community Dinner Night": ["A hot, sit-down dinner served by volunteers. Everyone is welcome, whether you live nearby, are new to the area, or just want some company.", "No sign-up needed. Vegetarian options are available."], "Tutoring Open House": ["Tour the tutoring space, meet the volunteer tutors, and learn how to enroll your child for free homework help in grades K–12.", "Bring your child’s latest report card or a recent assignment for a quick skills check."], "Senior Tech Help Day": ["Get one-on-one help with smartphones, tablets and video calls. Volunteers can show you how to send photos, use email and spot online scams.", "Bring your own device and charger, plus any passwords you want help with."], "Thanksgiving Day Meal": ["A traditional Thanksgiving meal with turkey and all the sides, served to individuals and families. Come for a warm plate and a friendly table.", "No reservation needed. Takeout plates are available."], "Stress Less Workshop": ["A relaxed, practical session on managing stress during the holidays, led by a licensed counselor. You will practice simple breathing and planning tools to use at home.", "Open to adults and teens. You never have to share anything; listening is fine."], "Free Training Info Session": ["Learn about free short courses in construction, health care and IT, including schedules, what each course covers, and how to enroll.", "Bring questions about the career you are interested in. Staff can help you pick a course."], "Renters’ Rights Workshop": ["A staff member explains your basic rights as a tenant, how to read a lease, and what to do if you get a late notice. There is time at the end for questions.", "Bring your lease or any notices you have received if you want specific questions answered."], "Toy Drive Drop-Off": ["Donate new, unwrapped toys and books for local children this holiday season. Volunteers will be at the door to accept gifts and answer questions.", "Gifts for babies through age 12 are especially needed."], "Local Job Fair": ["Meet hiring managers from local employers and ask about open positions on the spot. Career staff will be on hand to review résumés and answer questions.", "Dress comfortably but neatly, and bring several printed copies of your résumé."], "Interview Practice Hour": ["Practice answering common interview questions in a friendly mock interview and get feedback you can use right away.", "Stay after the job fair or come on its own. Each practice slot lasts about 15 minutes."], "Holiday Family Craft Night": ["An evening of simple holiday crafts for families, with all supplies provided. Kids can make cards and ornaments while adults relax and chat.", "Best for ages 4 and up. Younger children should come with an adult."], "Free Health Screening Day": ["Free basic health checks, including blood pressure, blood sugar and a general wellness chat with a nurse. Staff can also point you to follow-up care.", "Fasting is not required. Bring a list of any medicines you take."], "Winter Blanket Drive": ["Help keep neighbors warm by donating new or gently used blankets, or stop by to pick one up if you need one. Collected blankets go to people staying at the shelter and in the community.", "Donated blankets should be clean and in good condition."], "GED Info Night": ["Learn how the GED works, what the tests cover, and how free classes can help you prepare. Staff will explain how to register and what it costs to test.", "Adults of all ages are welcome. Children can come along."], "Free Blood Pressure Checks": ["Quick, free blood pressure readings with a volunteer nurse, plus tips for keeping your numbers healthy. Results are private.", "Sit quietly for a few minutes beforehand and avoid caffeine right before your check."], "Family Story Time": ["Songs, stories and a short craft for young children and their grown-ups. It’s a great way to meet other families and build early reading skills.", "Best for ages 0–5. No library card required."], "Utility Assistance Sign-Up": ["Staff help you apply for assistance with electric, gas and water bills. Applications take about 20 minutes with a case worker’s help.", "Bring a recent utility bill and a photo ID."], "Senior Holiday Lunch": ["A festive lunch for seniors with live music and good company. Rides may be available for those who need them.", "Call the center ahead of time if you need a ride or have a dietary need."], "Open Door Support Group": ["A friendly, confidential group where adults share experiences and coping tips, led by a licensed counselor. You can come once or every week.", "Sliding-scale counseling is also available. Ask staff after the session."], "Senior Winter Safety Talk": ["A short talk on staying safe and warm this winter, including heating safety, preventing falls, and what to keep in an emergency kit.", "Free handouts and a small safety kit are given to each attendee."], "Free Holiday Family Photos": ["Volunteer photographers take free holiday portraits of your family. You will receive a digital copy by email within a week.", "Dress in your favorite holiday outfits. Photos take about five minutes per family."], "Donation Sort Day": ["Help sort and organize donated clothing, blankets and supplies so they can reach people who need them. No experience required.", "Wear comfortable clothes and closed-toe shoes. Gloves are provided."], "Holiday Toy Giveaway": ["Families can choose a gift for each child at no cost. A volunteer will help you shop the toy tables in a calm, welcoming space.", "Bring the ages of your children so volunteers can help you find a good fit."], "Free Haircuts & Care Kits": ["Licensed volunteer barbers and stylists provide free haircuts, and each guest can pick up a care kit with toiletries.", "Walk-ins are first come, first served. No ID required."], "Family Reading Morning": ["A calm reading morning where families can read together, borrow books, and meet a librarian who can recommend titles for any age.", "Library cards are free for all residents, and staff can sign you up on the spot."], "Volunteer Tutor Training": ["A short training for new volunteers who want to tutor students in grades K–12. You will learn how to explain homework, keep sessions positive and track progress.", "No teaching experience needed. A background check will be arranged after training."], "Kids’ Fall Craft Hour": ["Children make fall-themed crafts like leaf prints and paper pumpkins while parents relax and meet other families. All supplies are provided.", "Best for ages 3–8. A grown-up must stay with children under 6."], "Pre-Thanksgiving Pie Giveaway": ["Pick up a free pie and a few holiday extras so your family can enjoy a sweet Thanksgiving. Volunteers will hand out pies while supplies last.", "No ID or sign-up needed. Come early; pies go quickly."], "Medicare Enrollment Help": ["A trained counselor explains Medicare plan choices in plain language and helps you compare options before the enrollment deadline.", "Bring your Medicare card, a list of your medicines and your doctors’ names."], "Healthy Cooking Class": ["A nurse and a volunteer cook show easy, low-cost meals that are good for your heart and blood sugar. You will taste each recipe and take home the printed ideas.", "Open to all adults. Let staff know about any food allergies when you arrive."], "Teen Study Skills Night": ["Middle and high school students learn simple ways to plan their time, take notes and prepare for exams, with help from volunteer tutors.", "Bring a planner or a recent assignment to work on during the session."], "Computer Basics Class": ["A beginner-friendly class on using a mouse and keyboard, browsing the web safely and setting up an email account. Library computers are provided.", "No experience needed. Ask staff about follow-up one-on-one practice time."], "Winter Utility Savings Workshop": ["Learn easy ways to lower your heating and electric bills this winter, and find out which assistance programs you may qualify for.", "Bring a recent utility bill if you want help reading it."], "Caregiver Support Circle": ["A relaxed, confidential group for people caring for a family member or friend. Share tips and stress-relief ideas with others who understand, led by a licensed counselor.", "You can come once or every month. Listening is welcome."], "Warm Meals & Carols": ["A hot holiday dinner served with live carols from local student singers. Everyone is welcome to eat, sing along or simply enjoy the music.", "No sign-up needed. Takeout plates are available."], "Holiday Grocery Boxes": ["Pick up a free box of groceries stocked for holiday meals, with pantry staples and fresh items when available. Volunteers can help carry boxes to your car.", "No ID or proof of income needed. Bring your own bags if you can."], "Free Vaccine Catch-Up Day": ["Nurses offer free routine vaccines for adults who missed a shot. Staff review your history and tell you which vaccines you may need.", "Bring any vaccine records you have. Walk-ins are welcome."], "Intro to Construction Trades": ["Try basic tools, learn about entry-level construction jobs and meet instructors from the free training program. Find out how to enroll in the next class.", "Wear closed-toe shoes. No experience is needed."], "Parenting Basics Class": ["An educator shares practical, positive tips on routines, sleep and handling tough moments with young children. There is time for questions and a short playgroup afterward.", "Children are welcome to join the playgroup while parents attend."], "Résumé Review Drop-In": ["Stop by for a quick, friendly review of your résumé from a career coach. You will get specific tips you can use the same day.", "Bring a printed or digital copy of your résumé. No appointment needed."], "Community Resource Fair": ["Meet staff from local programs in one place and learn about food, health, housing, job and family services. Pick up free information and ask questions in person.", "Come with a list of questions. Free snacks and activities for kids are provided."], "Free Tax Prep Begins": ["Trained volunteers start preparing basic tax returns for free. Learn what to bring and book a time that works for you.", "Bring photo ID, Social Security cards for everyone on the return, and all income forms."], "Winter Warm-Up Soup Day": ["Enjoy a warm bowl of homemade soup with bread, plus hats, gloves and socks to take home. Guests can also meet case managers about services.", "Open to everyone. No sign-up needed."], "Senior Exercise Open House": ["Try a free sample of the center’s gentle exercise classes, including chair yoga and low-impact movement. Instructors help you find a class that fits your comfort level.", "Wear comfortable clothes and supportive shoes. Check with your doctor if you have concerns."], "Health Care Careers Info Night": ["Learn about free health care training paths, what each job does and how to apply. Graduates share their own stories and answer questions.", "Bring questions about schedules, costs and job placement help."], "Winter Clothing Swap": ["Bring gently used children’s and adult clothing and take home something new to you. There is no cost and no limit on how many items you take.", "Clothing should be clean and in good condition. You can take items without donating."], "Holiday Gift Wrapping Station": ["Families can wrap holiday gifts for free with paper, ribbon and tape provided. Volunteers help with tricky boxes while kids enjoy a small craft table.", "Bring your gifts in a bag. Wrapping takes about 10 minutes per family."], "Winter Wellness Check-Up Day": ["A quick check-up with a nurse, including blood pressure, weight and a chat about staying healthy through winter. Staff can also help you book a full visit.", "Walk-ins are welcome. Bring a list of any medicines you take."], "Holiday Meal Delivery Sign-Up": ["Seniors and their caregivers can sign up to receive a hot holiday meal delivered by volunteers, or to pick one up at the center.", "Bring your address and a phone number so drivers can reach you."], "New Year Budget Basics": ["A friendly workshop on making a simple monthly budget, tracking bills and building a small savings cushion. Handouts and a budget worksheet are provided.", "Bring a pen and, if you like, a few recent bills to use as examples."], "New Year Job Search Kickoff": ["Set a job search plan for the new year. Career coaches explain how to find openings, track applications and follow up with employers.", "Bring a notebook. A laptop is helpful but not required."], "English Conversation Circle": ["A relaxed group for adults who want to practice speaking English. A volunteer leader guides friendly conversations about everyday topics.", "All levels are welcome. No registration or library card needed."], "Free Dental Screening Day": ["A volunteer dentist checks teeth and gums and gives advice on low-cost follow-up care. Screenings are quick and free for adults.", "Brush before you come. Bring a list of any medicines you take."], "Financial Aid Night for Families": ["Learn how to find and apply for scholarships, grants and financial aid for college or training. Volunteers answer questions about forms and deadlines.", "Bring any forms you have already started. Students are welcome to attend."], "Counseling Open House": ["Tour the counseling offices, meet the counselors and learn how sliding-scale fees work. Light refreshments are served.", "No appointment needed. Staff can help you book a first visit."], "Valentine’s Family Craft Morning": ["Families make handmade cards and small gifts for the people they love. All supplies are provided, and there is a table for younger kids.", "Best for ages 3 and up. Younger children should come with an adult."], "IT Careers Taster Session": ["Try a short hands-on lesson in computers and networks and meet instructors from the free IT course. Learn what jobs the training can lead to.", "No experience needed. Bring a notebook."], "Free Blood Sugar Screening": ["Quick, private blood sugar checks with a volunteer nurse and tips on healthy eating. Staff can point you to follow-up care if you need it.", "You do not need to fast. Bring a list of any medicines you take."], "Job Interview Skills Lab": ["Practice common interview questions in small groups and get friendly feedback from career coaches. Learn how to introduce yourself and talk about your strengths.", "Dress as you would for an interview if you like. Bring a notebook."], "Soup & Conversation Night": ["A warm bowl of soup with bread and good company. Volunteers serve a hot meal, and neighbors are welcome to stay and chat.", "No sign-up needed. A vegetarian option is available."], "New Year Fresh Start Group": ["A friendly, confidential group for adults who want to set small, realistic goals for the new year. A licensed counselor leads simple exercises and everyone shares only what they want to.", "Come once or every month. Listening is welcome."], "Fresh Produce Pickup Day": ["Pick up free fresh fruits and vegetables donated by local farms and grocers, along with regular pantry items. Volunteers help carry bags to your car.", "No ID or proof of income needed. Bring your own bags if you can."], "MLK Day of Service": ["Spend the holiday giving back. Volunteers of all ages make cards for seniors, pack book kits for kids and tidy the library grounds.", "Families are welcome. Children under 12 should come with an adult."], "Rental Assistance Info Session": ["Learn how rental and utility assistance works, who qualifies and which documents to bring. A case worker answers questions and helps you start an application.", "Bring your lease and a photo ID if you have them."], "Pantry Volunteer Day": ["Help sort donations, pack grocery boxes and greet neighbors at the pantry. It is a great way to give back, and no experience is needed.", "Wear closed-toe shoes. Teens 14 and up are welcome with a parent or guardian."], "Senior Winter Wellness Talk": ["A nurse shares simple ways to stay healthy in winter, including staying active, eating well and spotting early signs of illness. There is time for questions.", "Free handouts are provided. Rides may be available; call the center ahead."], "Teen Coping Skills Workshop": ["A relaxed workshop where teens learn practical ways to handle school stress, such as breathing tools, planning and talking with others. A licensed counselor leads the session.", "Open to teens 13 and up. Parents are welcome to wait nearby."], "Neighbor Potluck Dinner": ["A shared dinner where volunteers provide the main dish and neighbors are welcome to bring a side to share. Come meet people from the community.", "Bringing a dish is optional. Everyone is welcome."], "Family Fun Morning": ["A morning of games, music and simple crafts for families with young children. Meet other parents and enjoy free snacks.", "Best for ages 0–8. Children must stay with an adult."]};
+EVENTS.forEach(function(e,i){e.id=i;var x=DESC[e.t]||[];e.x=x[0]||"";e.tip=x[1]||""});
+var state={q:"",cat:"",onlySaved:false,saved:[],sAll:false};
+try{var s=JSON.parse(localStorage.getItem("wayfinder-saved"));if(Array.isArray(s))state.saved=s}catch(e){}
+function persist(){try{localStorage.setItem("wayfinder-saved",JSON.stringify(state.saved))}catch(e){}}
+var SU={};try{var su=JSON.parse(localStorage.getItem("wayfinder-signups"));if(su&&typeof su==="object"&&!Array.isArray(su))SU=su}catch(e){}
+function persistSU(){try{localStorage.setItem("wayfinder-signups",JSON.stringify(SU))}catch(e){}}
+var RSU={};try{var rsu=JSON.parse(localStorage.getItem("wayfinder-rsignups"));if(rsu&&typeof rsu==="object"&&!Array.isArray(rsu))RSU=rsu}catch(e){}
+function persistRSU(){try{localStorage.setItem("wayfinder-rsignups",JSON.stringify(RSU))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var STOP={};"i need needs want a an the to for me my in on of and or find looking get help near some with is are at do you can where how what".split(" ").forEach(function(w){STOP[w]=1});
+var SYN={doctor:["clinic","health"],doctors:["clinic","health"],dr:["clinic"],medical:["clinic","health"],nurse:["clinic","health"],sick:["clinic","health"],vaccine:["vaccines","flu","shot","clinic"],vaccination:["vaccines","flu","shot"],shot:["flu","vaccines","clinic"],flu:["vaccines","shot","clinic"],screening:["clinic","health"],
+hungry:["food","meals","pantry","groceries","dinner"],hunger:["food","meals","pantry"],eat:["food","meals","dinner","lunch"],meal:["dinner","lunch","food"],groceries:["food","pantry"],grocery:["food","pantry"],dinner:["meals","food"],lunch:["meals","food"],thanksgiving:["meal","food","dinner"],
+rent:["housing","utility","assistance"],evicted:["housing","rent"],eviction:["housing","rent"],landlord:["housing","rent","rights"],utilities:["utility","rent","assistance"],utility:["rent","assistance"],homeless:["shelter","housing","beds"],house:["housing","rent","shelter"],apartment:["housing","rent"],bed:["shelter","beds"],
+job:["jobs","career","training","resume","interview","employers"],jobs:["career","training","resume","interview","employers"],work:["jobs","career","training"],employment:["jobs","career"],unemployed:["jobs","career","training"],hiring:["jobs","career","fair"],resume:["career","interview","jobs"],career:["jobs","training"],interview:["career","jobs","resume"],trade:["skills","training","construction"],
+class:["classes","training","tutoring"],course:["classes","training"],learn:["classes","tutoring","training"],ged:["classes","tutoring"],tutor:["tutoring","homework"],homework:["tutoring"],school:["tutoring","homework","classes"],student:["tutoring","homework","classes"],
+kids:["children","family","parenting","tutoring"],kid:["children","family","parenting"],child:["children","family","parenting"],children:["family","parenting"],baby:["family","diaper","parenting"],diaper:["family","parenting"],parent:["parenting","family"],
+senior:["seniors","golden"],elderly:["seniors","golden"],old:["seniors","golden"],retired:["seniors","golden"],
+therapy:["counseling","talk"],counselor:["counseling","therapy"],mental:["counseling","therapy","stress","support"],anxiety:["counseling","therapy","stress"],stress:["counseling","workshop","support"],depression:["counseling","therapy","support"],support:["counseling","group"],
+volunteer:["orientation","tutors","drive"],donate:["drive","donation","drop"],donation:["drive","drop","giveaway"],clothes:["coat","winter","giveaway"],coat:["winter","giveaway"],computer:["library","computer"],book:["library","reading"],books:["library","reading"]};
+function norm(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
+function wordsOf(t){var n=norm(t);return n?n.split(" "):[]}
+function stem(w){return w.length>4?w.replace(/(ing|ed|es|s)$/,""):w}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=1;j<=n;j++)d[0][j]=j;
+  for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function wmatch(t,h,fz){if(t===h)return true;if(t.length<3||h.length<3)return false;var a=stem(t),b=stem(h);
+  if(a===b)return true;if(!fz)return false;
+  if(a.length>=3&&b.indexOf(a)===0)return true;if(b.length>=4&&a.indexOf(b)===0)return true;
+  if(a.length>=5&&b.length>=5&&a.charAt(0)===b.charAt(0)&&Math.abs(a.length-b.length)<=2&&lev(a,b)<=(a.length>=8?2:1))return true;return false}
+function coreTokens(q){var t=wordsOf(q),c=t.filter(function(w){return !STOP[w]});return c.length?c:t}
+function rank(core,fields){var n=0,s=0;
+  core.forEach(function(t){var alts=[{t:t,fz:true,pen:0}];(SYN[t]||SYN[stem(t)]||[]).forEach(function(x){alts.push({t:x,fz:false,pen:.5})});
+    var best=0;fields.forEach(function(f){alts.forEach(function(a){var sc=f.s-a.pen;if(sc>best&&f.w.some(function(h){return wmatch(a.t,h,a.fz)}))best=sc})});
+    if(best){n++;s+=best}});
+  return{n:n,s:s}}
+function resFields(r){return [{w:wordsOf(r.name),s:3},{w:wordsOf(CATS[r.cat].n),s:2},{w:wordsOf(r.d+" "+r.a),s:1}]}
+function evFields(v){return [{w:wordsOf(v.t),s:3},{w:wordsOf(v.w.split(",")[0]),s:2},{w:wordsOf(CATS[v.cat].n),s:2},{w:wordsOf(MN[v.mo]+" "+wd(v.y,v.mo,v.d)+" "+v.d),s:1}]}
+function search(q){
+  q=q.trim();
+  if(!q)return{res:[],evs:[],approx:false};
+  var core=coreTokens(q);
+  function pass(list,fields){var out=[];list.forEach(function(x,i){var k=rank(core,fields(x));if(k.n>0)out.push({x:x,n:k.n,s:k.s,i:i})});return out}
+  var R=pass(DATA,resFields),E=pass(EVENTS,evFields);
+  function full(o){return o.n===core.length}
+  var approx=false;
+  if(R.some(full)||E.some(full)){R=R.filter(full);E=E.filter(full)}else approx=R.length+E.length>0;
+  function by(a,b){return b.n-a.n||b.s-a.s||a.i-b.i}
+  R.sort(by);E.sort(by);
+  return{res:R.map(function(o){return o.x}),evs:E.map(function(o){return o.x}),approx:approx}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function addrFull(a){return /confirmed/i.test(a)?a:a+', East Cobb'}
+function phoneHtml(p){return /\d{3}/.test(p)?'<a href="tel:'+p+'">'+p+'</a>':p}
+function emailHtml(m){return m?'<a href="mailto:'+m+'">'+m+'</a>':'Not listed'}
+function resCard(r){var sv=state.saved.indexOf(r.id)>-1;
+  return '<li class="item" data-rid="'+r.id+'" style="--cc:var('+CATS[r.cat].c+')"><div><span class="tag">'+CATS[r.cat].n+'</span><h3>'+r.name+'</h3>'+(RSU[r.id]?'<span class="badge">✓ You’re signed up</span>':"")+'<p>'+r.d+'</p><div class="evbtns"><button type="button" class="ev-open res-open" data-rid="'+r.id+'" aria-label="More details about '+r.name+'">More details</button><button type="button" class="btn2 res-su" data-rsu="'+r.id+'" aria-label="'+(RSU[r.id]?"View my sign-up with ":"Sign up with ")+r.name+'">'+(RSU[r.id]?"View my sign-up":"Sign up")+'</button></div></div>'+
+  '<button class="save" data-id="'+r.id+'" aria-pressed="'+sv+'" aria-label="'+(sv?"Remove ":"Save ")+r.name+(sv?" from saved":"")+'">'+(sv?"Saved ✓":"Save")+'</button>'+
+  '<div class="meta"><span><b>Address:</b> '+r.a+'</span><span><b>Phone:</b> '+phoneHtml(r.p)+'</span><span><b>Email:</b> '+emailHtml(r.e)+'</span><span><b>Hours:</b> '+r.h+'</span></div></li>'}
+var RDESC={"East Cobb Food Pantry": ["A neighborhood food pantry that gives free groceries to anyone who needs them, no questions asked. Shelves are stocked with canned goods, rice, pasta and cereal, plus fresh produce, bread and dairy when available. Volunteers help carry items to your car.", ["Weekly grocery boxes", "Fresh produce when available", "Baby formula and diapers on request", "Holiday food boxes"], "No ID or proof of income needed. Bring your own bags or a cart if you can."], "Neighbors’ Table Community Meals": ["A free community dinner served every Wednesday evening in a welcoming sit-down setting. Volunteers prepare and serve a hot meal, and everyone from families to seniors to people who just want company is welcome.", ["Hot dinner every Wednesday", "Vegetarian option", "Takeout plates for those who can’t stay", "Holiday meals"], "No sign-up needed. Come anytime during serving hours."], "East Cobb Free Clinic": ["A volunteer-run clinic offering primary care, vaccines and basic health screenings for uninsured adults. Doctors and nurses see patients during weekday hours, and staff can connect you with specialists and low-cost prescriptions.", ["Primary care visits", "Flu and other vaccines", "Blood pressure and diabetes screenings", "Referrals for specialist care"], "Bring a photo ID and a list of your medicines. Call ahead to confirm you qualify."], "Open Door Counseling": ["Confidential talk therapy for teens and adults, with fees based on what you can afford. Licensed counselors help with stress, anxiety, grief, family challenges and more.", ["Individual counseling", "Teen counseling", "Support groups", "Sliding-scale fees"], "Appointments are required. Call to book a first visit; evening slots are often available."], "Home Again Rent Help": ["Short-term help for families at risk of losing their housing. Case workers can help with rent and utility assistance, explain your rights as a tenant, and help you talk with your landlord.", ["Rent assistance", "Utility bill help", "Landlord and lease questions", "Referrals to other housing programs"], "Bring your lease, a recent bill or notice, and a photo ID."], "Safe Harbor Shelter": ["Emergency shelter for individuals and families, open every hour of every day. Guests get a bed, meals and a safe place to stay, and case managers on site help with finding permanent housing, work and benefits.", ["Emergency beds", "Meals", "On-site case management", "Help finding permanent housing"], "Walk in anytime, day or night. Call ahead if you can so staff can prepare."], "East Cobb Community Library": ["Your local library offers much more than books. Use free computers and Wi-Fi, get homework and tutoring help, join GED classes, or practice English at a friendly conversation group.", ["Free computer and Wi-Fi access", "GED classes", "English conversation groups", "Free tutoring"], "A library card is free for all residents. Ask at the front desk to sign up."], "Bright Futures Tutoring": ["Free homework help for students in grades K–12, led by trained volunteer tutors. Sessions focus on reading, math and study skills, and tutors work with each student at their own pace.", ["Homework help for grades K–12", "Reading and math support", "Study skills coaching", "Small-group sessions"], "Students can drop in during open hours. Bring homework and school supplies."], "Career Connect Center": ["A one-stop job center that helps residents find work. Career coaches help you build a résumé, practice interviews and connect with local employers who are hiring.", ["Résumé and cover letter help", "Mock interviews", "Job listings from local employers", "Job fairs"], "Bring a photo ID and your work history. Walk-ins are welcome."], "Skills Bridge Training": ["Free short courses that prepare adults for in-demand careers in construction, health care and IT. Classes are taught by industry professionals, and staff help graduates with job placement.", ["Construction basics", "Health care certificates", "IT fundamentals", "Job placement support"], "New classes start every month. Call or visit to learn about the next start date."], "Golden Years Senior Center": ["A friendly center for seniors with a hot lunch, exercise classes and activities every weekday. Staff also arrange rides to medical appointments and offer help with technology.", ["Daily lunch", "Exercise and wellness classes", "Rides to appointments", "Technology help"], "Call ahead to reserve a ride or lunch. Seniors 60 and older are welcome."], "Little Steps Family Hub": ["A warm, welcoming space for families with young children. Join playgroups, pick up diapers and baby supplies, and take parenting classes led by experienced educators.", ["Playgroups", "Diaper bank", "Parenting classes", "Seasonal clothing and toy drives"], "Families can come as often as they need. Bring your children’s ages and sizes when you ask for supplies."]};
+function renderSearch(){
+  var q=state.q.trim(),box=$("sres");
+  if(!q){box.hidden=true;box.innerHTML="";return}
+  var o=search(q),nr=o.res.length,ne=o.evs.length,cap=state.sAll?999:4;
+  var clr='<button type="button" class="evclear" id="sclear">Clear search</button>',h;
+  if(!nr&&!ne){box.hidden=false;box.innerHTML='<div class="sres-h" role="status"><span>No matches for “'+esc(q)+'”. Try a simpler word like “food” or “clinic”.</span>'+clr+'</div>';return}
+  h='<div class="sres-h" role="status" aria-live="polite"><span>'+(o.approx?"No exact match for “"+esc(q)+"”. Closest matches: ":"")+nr+(nr===1?" resource":" resources")+" and "+ne+(ne===1?" event":" events")+(o.approx?"":" for “"+esc(q)+"”")+'</span>'+clr+'</div>';
+  if(ne)h+='<h3 class="evt">Events</h3><ul class="events">'+o.evs.slice(0,cap).map(function(v){return evCard(v,true)}).join("")+'</ul>';
+  if(nr)h+='<h3 class="evt">Resources</h3><ul class="list">'+o.res.slice(0,cap).map(resCard).join("")+'</ul>';
+  if(ne>4||nr>4)h+='<button type="button" class="evclear" id="smore">'+(state.sAll?"Show fewer":"Show all "+(nr+ne)+" results")+'</button>';
+  box.hidden=false;box.innerHTML=h}
+function evCard(v,withCal){return '<li class="ev" data-id="'+v.id+'" style="--cc:var('+CATS[v.cat].c+')"><div class="date" aria-hidden="true">'+v.m+'<span>'+v.d+'</span></div><div><span class="tag">'+CATS[v.cat].n+'</span><p class="when">'+wd(v.y,v.mo,v.d)+'</p><h3>'+v.t+'</h3>'+(SU[v.id]?'<span class="badge">✓ You’re signed up</span>':"")+'<p>'+v.w+'</p><div class="evbtns"><button type="button" class="ev-open" data-id="'+v.id+'" aria-label="More details about '+v.t+'">More details</button>'+(withCal?'<button type="button" class="cal-go" data-y="'+v.y+'" data-mo="'+v.mo+'" data-d="'+v.d+'" aria-label="Show '+v.t+' on the calendar">See on calendar</button>':"")+'</div></div></li>'}
+function renderCats(){
+  var h='<button aria-pressed="'+(state.cat==="all")+'" data-c="all"><span>All topics</span><span class="n">'+DATA.length+'</span></button>';
+  for(var k in CATS){var n=DATA.filter(function(r){return r.cat===k}).length;
+    h+='<button aria-pressed="'+(state.cat===k)+'" data-c="'+k+'" style="--cc:var('+CATS[k].c+')"><span>'+CATS[k].n+'</span><span class="n">'+n+'</span></button>'}
+  $("cats").innerHTML=h;$("savedBtn").setAttribute("aria-pressed",state.onlySaved);$("savedN").textContent=state.saved.length}
+function renderList(){
+  if(!state.cat&&!state.onlySaved){$("status").textContent="No topic selected.";$("list").innerHTML='<li class="empty"><strong>Pick a topic to see local resources.</strong><br>Choose one on the left, or use the search bar at the top. Select a topic again to clear it.</li>';return}
+  var rs=DATA.filter(function(r){return (!state.cat||state.cat==="all"||r.cat===state.cat)&&(!state.onlySaved||state.saved.indexOf(r.id)>-1)});
+  $("status").textContent=rs.length+(rs.length===1?" resource":" resources")+" found";
+  if(!rs.length){$("list").innerHTML='<li class="empty"><strong>Nothing here yet.</strong><br>Pick another topic, or clear the filters.</li>';return}
+  $("list").innerHTML=rs.map(resCard).join("")}
+function render(){renderCats();renderList();renderSearch()}
+$("cats").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;state.cat=state.cat===b.dataset.c?"":b.dataset.c;render()});
+$("savedBtn").addEventListener("click",function(){state.onlySaved=!state.onlySaved;render()});
+function onSave(e){var b=e.target.closest(".save");if(!b)return;var root=e.currentTarget,id=+b.dataset.id,i=state.saved.indexOf(id);
+  if(i>-1)state.saved.splice(i,1);else state.saved.push(id);persist();render();
+  var nb=root.querySelector('.save[data-id="'+id+'"]');if(nb)nb.focus()}
+$("list").addEventListener("click",onSave);
+var POPULAR=["food pantry","free clinic","flu shot","tutoring help","job fair","rent help","senior center","counseling","résumé help","emergency shelter","blood pressure check","tax help","GED classes","volunteer","Thanksgiving meal","toy drive","doctor","hungry","housing","mental health","free groceries","homework help","jobs near me"];
+var sg={items:[],active:-1};
+function plain(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function getSugg(q){
+  var qn=norm(q);if(!qn)return[];
+  var toks=qn.split(" "),last=toks.pop(),seen={},pool=[];
+  function add(t,k){var key=norm(t);if(seen[key])return;seen[key]=1;pool.push({t:t,k:k})}
+  POPULAR.forEach(function(t){add(t,"Popular")});
+  DATA.forEach(function(r){add(r.name,"Resource")});
+  EVENTS.forEach(function(v){add(v.t,"Event")});
+  var out=[];
+  pool.forEach(function(it,i){
+    var pn=norm(it.t);if(pn===qn)return;
+    var words=pn.split(" "),sc=0;
+    var rest=toks.every(function(t){return words.some(function(w){return w.indexOf(t)===0})});
+    if(pn.indexOf(qn)===0)sc=4;
+    else if(rest&&words.some(function(w){return w.indexOf(last)===0}))sc=words[0].indexOf(last)===0?3:2;
+    else if(rest&&last.length>=4&&words.some(function(w){return wmatch(last,w,true)}))sc=1;
+    if(sc)out.push({t:it.t,k:it.k,s:sc,i:i})});
+  out.sort(function(a,b){return b.s-a.s||a.i-b.i});
+  return out.slice(0,6)}
+function hl(text,q){var pt=plain(text),pq=plain(q.trim()),i=pt.indexOf(pq),n=pq.length;
+  if(i<0){var lw=pq.split(/\s+/).pop();n=lw.length;var m=new RegExp("(^|[^a-z0-9])"+lw.replace(/[^a-z0-9]/g,"")+"").exec(pt);i=-1;
+    if(lw&&m){i=m.index+m[1].length}}
+  if(i<0||!n)return esc(text);
+  return esc(text.slice(0,i))+"<b>"+esc(text.slice(i,i+n))+"</b>"+esc(text.slice(i+n))}
+function paintActive(){var lis=$("sugg").children,k;
+  for(k=0;k<lis.length;k++)lis[k].setAttribute("aria-selected",k===sg.active);
+  if(sg.active>-1)$("q").setAttribute("aria-activedescendant","sg-"+sg.active);else $("q").removeAttribute("aria-activedescendant")}
+function closeSugg(){sg.items=[];sg.active=-1;$("sugg").hidden=true;$("sugg").innerHTML="";$("q").setAttribute("aria-expanded","false");$("q").removeAttribute("aria-activedescendant");$("sgstat").textContent=""}
+function updateSugg(){
+  var q=$("q").value;sg.items=getSugg(q);sg.active=-1;
+  if(!sg.items.length){closeSugg();return}
+  $("sugg").innerHTML=sg.items.map(function(it,i){return '<li id="sg-'+i+'" role="option" aria-selected="false" data-i="'+i+'"><span>'+hl(it.t,q)+'</span><small>'+it.k+'</small></li>'}).join("");
+  $("sugg").hidden=false;$("q").setAttribute("aria-expanded","true");$("q").removeAttribute("aria-activedescendant");
+  $("sgstat").textContent=sg.items.length+(sg.items.length===1?" suggestion":" suggestions")+" available. Use the up and down arrow keys, then Enter."}
+function pickSugg(i){var it=sg.items[i];if(!it)return;$("q").value=it.t;state.q=it.t;state.sAll=false;closeSugg();renderSearch();$("q").focus()}
+$("sugg").addEventListener("mousedown",function(e){e.preventDefault()});
+$("sugg").addEventListener("click",function(e){var li=e.target.closest("li");if(li)pickSugg(+li.dataset.i)});
+$("sform").addEventListener("focusout",function(e){if(!$("sform").contains(e.relatedTarget))closeSugg()});
+$("q").addEventListener("focus",function(){if($("q").value.trim())updateSugg()});
+function clearSearch(){state.q="";state.sAll=false;$("q").value="";closeSugg();renderSearch();$("q").focus()}
+$("q").addEventListener("input",function(e){state.q=e.target.value;state.sAll=false;renderSearch();updateSugg()});
+$("q").addEventListener("keydown",function(e){var n=sg.items.length;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!n){updateSugg();n=sg.items.length;if(!n)return}
+    e.preventDefault();sg.active=e.key==="ArrowDown"?(sg.active+1)%n:(sg.active<=0?n-1:sg.active-1);paintActive();return}
+  if(e.key==="Enter"&&n&&sg.active>-1){e.preventDefault();pickSugg(sg.active);return}
+  if(e.key==="Escape"){if(n){e.preventDefault();closeSugg()}else if(state.q)clearSearch()}});
+$("sres").addEventListener("click",function(e){var t=e.target;
+  if(t.id==="sclear"){clearSearch();return}
+  if(t.id==="smore"){state.sAll=!state.sAll;renderSearch();return}
+  var g=t.closest(".cal-go");
+  if(g){showOnCal(+g.dataset.y,+g.dataset.mo,+g.dataset.d);return}
+  onSave(e)});
+$("sform").addEventListener("submit",function(e){e.preventDefault();closeSugg();state.q=$("q").value;state.sAll=false;renderSearch();$("sres").scrollIntoView({block:"nearest",behavior:"smooth"})});
+document.querySelector(".needs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;state.cat=b.dataset.cat;state.q="";$("q").value="";render();$("find").scrollIntoView()});
+var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var cal={idx:0,sel:null},minI=1e9,maxI=0;
+EVENTS.forEach(function(e){var i=e.y*12+e.mo;if(i<minI)minI=i;if(i>maxI)maxI=i});
+(function(){var t=new Date(),ti=t.getFullYear()*12+t.getMonth();cal.idx=Math.min(Math.max(ti,minI),maxI)})();
+function evOn(y,mo,d){return EVENTS.filter(function(e){return e.y===y&&e.mo===mo&&e.d===d})}
+function wd(y,mo,d){return new Date(y,mo,d).toLocaleDateString("en-US",{weekday:"long"})}
+function renderCal(){
+  var y=Math.floor(cal.idx/12),mo=cal.idx%12,first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate(),t=new Date();
+  $("calTitle").textContent=MN[mo]+" "+y;
+  $("prevM").disabled=cal.idx<=minI;$("nextM").disabled=cal.idx>=maxI;
+  var h="<tr>",c=0,d;
+  for(;c<first;c++)h+="<td></td>";
+  for(d=1;d<=days;d++,c++){
+    if(c%7===0&&c>0)h+="</tr><tr>";
+    var ev=evOn(y,mo,d),isT=(t.getFullYear()===y&&t.getMonth()===mo&&t.getDate()===d),cls=isT?" today":"";
+    if(ev.length){h+='<td><button type="button" class="has'+cls+'" data-d="'+d+'" aria-pressed="'+(cal.sel===d)+'" aria-label="'+MN[mo]+" "+d+", "+ev.length+(ev.length===1?" event: ":" events: ")+ev.map(function(e){return e.t+" ("+CATS[e.cat].n+")"}).join(", ")+'">'+d+'<span class="dots" aria-hidden="true">'+ev.map(function(e){return '<i style="--dc:var('+CATS[e.cat].c+')"></i>'}).join("")+'</span></button></td>'}
+    else h+='<td><span class="'+cls.trim()+'"'+(isT?' aria-label="Today, '+MN[mo]+" "+d+'"':"")+'>'+d+'</span></td>';
+  }
+  for(;c%7!==0;c++)h+="<td></td>";
+  $("calBody").innerHTML=h+"</tr>";
+  var mEv=EVENTS.filter(function(e){return e.y===y&&e.mo===mo});
+  function btn(id,t){return '<button type="button" class="evclear" id="'+id+'">'+t+'</button>'}
+  if(cal.sel){$("evHead").innerHTML="Events on "+wd(y,mo,cal.sel)+", "+MN[mo]+" "+cal.sel+btn("evclear","Clear selection");
+    $("evlist").innerHTML=evOn(y,mo,cal.sel).map(function(v){return evCard(v,false)}).join("")}
+  else if(cal.all){$("evHead").innerHTML="All events in "+MN[mo]+" "+y+btn("evhide","Hide list");
+    $("evlist").innerHTML=mEv.length?mEv.map(function(v){return evCard(v,false)}).join(""):'<li class="empty">No events this month. Try the next month.</li>'}
+  else{$("evHead").textContent="No day selected";
+    $("evlist").innerHTML='<li class="empty"><strong>Select a highlighted day to see its events.</strong><br>'+(mEv.length?mEv.length+(mEv.length===1?" event is":" events are")+" scheduled in "+MN[mo]+". "+btn("evall","Show all events this month"):"No events are scheduled this month.")+'</li>'}}
+function showOnCal(y,mo,d){cal.idx=y*12+mo;cal.sel=d;cal.all=false;renderCal();$("events").scrollIntoView();var nb=document.querySelector('.cal .has[data-d="'+d+'"]');if(nb)nb.focus()}
+function openResource(id){var r=DATA.filter(function(x){return x.id===id})[0];if(!r)return;
+  var d=RDESC[r.name]||[r.d,[],""],evs=EVENTS.filter(function(v){var n=new Date();return v.w.split(",")[0]===r.name&&v.y===n.getFullYear()&&v.mo===n.getMonth()});
+  var rows='<div><dt>Address</dt><dd>'+addrFull(r.a)+'</dd></div><div><dt>Phone</dt><dd>'+phoneHtml(r.p)+'</dd></div><div><dt>Email</dt><dd>'+emailHtml(r.e)+'</dd></div><div><dt>Hours</dt><dd>'+r.h+'</dd></div><div><dt>Cost</dt><dd>Free or low cost</dd></div>';
+  $("evdlg").style.setProperty("--cc","var("+CATS[r.cat].c+")");
+  $("evdlg").innerHTML='<div class="dlg-in"><button type="button" class="dlg-x" data-close aria-label="Close details">×</button><span class="tag" style="--cc:var('+CATS[r.cat].c+')">'+CATS[r.cat].n+'</span><h2 id="evdT">'+r.name+'</h2><p>'+d[0]+'</p>'+
+   (d[1].length?'<h3>What they offer</h3><ul>'+d[1].map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>':"")+
+   '<dl>'+rows+'</dl>'+(d[2]?'<div class="tip"><strong>Good to know:</strong> '+d[2]+'</div>':"")+
+   '<h3>Events here in '+MN[new Date().getMonth()]+'</h3>'+(evs.length?'<ul class="evlist">'+evs.map(function(v){return '<li><button type="button" class="evclear" data-evid="'+v.id+'">'+v.m+' '+v.d+': '+v.t+'</button></li>'}).join("")+'</ul>':'<p class="su-hint">No events here this month. Check the events calendar for other months.</p>')+
+   '<div class="row"><button type="button" class="btn" data-rsu="'+r.id+'">'+(RSU[r.id]?"View my sign-up":"Sign up")+'</button><button type="button" class="btn2" data-close>Close</button></div></div>';
+  if(!$("evdlg").open)$("evdlg").showModal()}
+function openEvent(id){var v=EVENTS[id];if(!v)return;
+  var org=v.w.split(",")[0],time=v.w.slice(org.length+1).trim(),r=DATA.filter(function(x){return x.name===org})[0];
+  var rows='<div><dt>When</dt><dd>'+wd(v.y,v.mo,v.d)+', '+MN[v.mo]+' '+v.d+', '+v.y+(time?'<br>'+time:'')+'</dd></div><div><dt>Hosted by</dt><dd>'+(r?'<button type="button" class="evclear res-link" data-rlink="'+r.id+'" style="margin:0;padding:0">'+org+'</button>':org)+'</dd></div>';
+  if(r)rows+='<div><dt>Where</dt><dd>'+addrFull(r.a)+'</dd></div><div><dt>Phone</dt><dd>'+phoneHtml(r.p)+'</dd></div><div><dt>Email</dt><dd>'+emailHtml(r.e)+'</dd></div>';
+  rows+='<div><dt>Cost</dt><dd>Free</dd></div>';
+  $("evdlg").style.setProperty("--cc","var("+CATS[v.cat].c+")");
+  $("evdlg").innerHTML='<div class="dlg-in"><button type="button" class="dlg-x" data-close aria-label="Close details">×</button><span class="tag" style="--cc:var('+CATS[v.cat].c+')">'+CATS[v.cat].n+'</span><h2 id="evdT">'+v.t+'</h2><p>'+v.x+'</p><dl>'+rows+'</dl>'+(v.tip?'<div class="tip"><strong>Good to know:</strong> '+v.tip+'</div>':"")+'<div class="row"><button type="button" class="btn" data-signup="'+v.id+'">'+(SU[v.id]?"View my sign-up":"Sign up for this event")+'</button><button type="button" class="btn2" data-close>Close</button><button type="button" class="btn2" data-gocal data-y="'+v.y+'" data-mo="'+v.mo+'" data-d="'+v.d+'">Show on calendar</button></div></div>';
+  if(!$("evdlg").open)$("evdlg").showModal()}
+function openSignup(id){var v=EVENTS[id];if(!v)return;var s=SU[id],when=wd(v.y,v.mo,v.d)+', '+MN[v.mo]+' '+v.d+', '+v.y;
+  $('evdlg').style.setProperty('--cc','var('+CATS[v.cat].c+')');
+  var h='<div class="dlg-in"><button type="button" class="dlg-x" data-close aria-label="Close sign-up">×</button><span class="tag" style="--cc:var('+CATS[v.cat].c+')">'+CATS[v.cat].n+'</span><h2 id="evdT" tabindex="-1">'+(s?'You’re signed up':'Sign up')+': '+v.t+'</h2><p class="su-when">'+when+' · '+v.w+'</p>';
+  if(s){h+='<div class="ok" role="status">✓ Your spot is saved.</div><dl><div><dt>Name</dt><dd>'+esc(s.name)+'</dd></div><div><dt>Email</dt><dd>'+esc(s.email)+'</dd></div><div><dt>People</dt><dd>'+s.n+'</dd></div>'+(s.note?'<div><dt>Note</dt><dd>'+esc(s.note)+'</dd></div>':'')+'</dl><p class="su-hint">This demo saves your sign-up on this device only. No email is sent.</p><div class="row"><button type="button" class="btn" data-evid="'+id+'">Back to event details</button><button type="button" class="btn2" data-cancelsu="'+id+'">Cancel my sign-up</button><button type="button" class="btn2" data-close>Close</button></div></div>'}
+  else{h+='<form class="su-form" id="suform" data-id="'+id+'" novalidate><div><label for="su-name">Full name</label><input id="su-name" autocomplete="name" aria-describedby="e-su-name"><p class="err" id="e-su-name"></p></div><div><label for="su-mail">Email</label><input id="su-mail" type="email" autocomplete="email" aria-describedby="e-su-mail"><p class="err" id="e-su-mail"></p></div><div><label for="su-n">How many people are coming?</label><select id="su-n">'+[1,2,3,4,5,6].map(function(n){return '<option value="'+n+'">'+n+'</option>'}).join('')+'</select></div><div><label for="su-note">Anything we should know? (optional)</label><textarea id="su-note" rows="2" placeholder="For example, an accessibility or dietary need"></textarea></div><p class="su-hint">This demo saves your sign-up on this device only. No email is sent and nothing is shared.</p><div class="row"><button class="btn" type="submit">Confirm sign-up</button><button type="button" class="btn2" data-evid="'+id+'">Back to event</button></div></form></div>'}
+  $('evdlg').innerHTML=h;if(!$('evdlg').open)$('evdlg').showModal();$('evdT').focus()}
+$('evdlg').addEventListener('click',function(e){var b=e.target.closest('[data-signup]');if(b){openSignup(+b.dataset.signup);return}
+  var c=e.target.closest('[data-cancelsu]');if(c){var id=+c.dataset.cancelsu;delete SU[id];persistSU();openEvent(id);render();renderCal()}});
+$('evdlg').addEventListener('submit',function(e){if(e.target.id!=='suform')return;e.preventDefault();
+  var id=+e.target.dataset.id,nm=$('su-name'),ml=$('su-mail'),ok=true;
+  function chk(el,eid,bad,msg){$(eid).textContent=bad?msg:'';el.setAttribute('aria-invalid',bad);if(bad)ok=false}
+  chk(nm,'e-su-name',nm.value.trim().length<2,'Enter your full name.');
+  chk(ml,'e-su-mail',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ml.value),'Enter an email address like name@example.com.');
+  if(!ok){var bad=document.querySelector('#suform [aria-invalid="true"]');if(bad)bad.focus();return}
+  SU[id]={name:nm.value.trim(),email:ml.value.trim(),n:+$('su-n').value,note:$('su-note').value.trim()};persistSU();openSignup(id);render();renderCal()});
+function openRSignup(id){var r=DATA.filter(function(x){return x.id===id})[0];if(!r)return;var s=RSU[id];
+  $('evdlg').style.setProperty('--cc','var('+CATS[r.cat].c+')');
+  var h='<div class="dlg-in"><button type="button" class="dlg-x" data-close aria-label="Close sign-up">×</button><span class="tag" style="--cc:var('+CATS[r.cat].c+')">'+CATS[r.cat].n+'</span><h2 id="evdT" tabindex="-1">'+(s?'You’re signed up':'Sign up')+': '+r.name+'</h2><p class="su-when">'+addrFull(r.a)+' · '+r.h+'</p>';
+  if(s){h+='<div class="ok" role="status">✓ Your sign-up is saved.</div><dl><div><dt>Name</dt><dd>'+esc(s.name)+'</dd></div><div><dt>Email</dt><dd>'+esc(s.email)+'</dd></div>'+(s.tel?'<div><dt>Phone</dt><dd>'+esc(s.tel)+'</dd></div>':'')+'<div><dt>People</dt><dd>'+s.n+'</dd></div>'+(s.note?'<div><dt>Need</dt><dd>'+esc(s.note)+'</dd></div>':'')+'</dl><p class="su-hint">This demo saves your sign-up on this device only. No message is sent to the organization.</p><div class="row"><button type="button" class="btn" data-rlink="'+id+'">Back to details</button><button type="button" class="btn2" data-cancelrsu="'+id+'">Cancel my sign-up</button><button type="button" class="btn2" data-close>Close</button></div></div>'}
+  else{h+='<form class="su-form" id="rsform" data-id="'+id+'" novalidate><div><label for="rs-name">Full name</label><input id="rs-name" autocomplete="name" aria-describedby="e-rs-name"><p class="err" id="e-rs-name"></p></div><div><label for="rs-mail">Email</label><input id="rs-mail" type="email" autocomplete="email" aria-describedby="e-rs-mail"><p class="err" id="e-rs-mail"></p></div><div><label for="rs-tel">Phone (optional)</label><input id="rs-tel" type="tel" autocomplete="tel" aria-describedby="e-rs-tel"><p class="err" id="e-rs-tel"></p></div><div><label for="rs-n">How many people is this for?</label><select id="rs-n">'+[1,2,3,4,5,6].map(function(n){return '<option value="'+n+'">'+n+'</option>'}).join('')+'</select></div><div><label for="rs-note">What do you need help with? (optional)</label><textarea id="rs-note" rows="2"></textarea></div><p class="su-hint">This demo saves your sign-up on this device only. No message is sent and nothing is shared.</p><div class="row"><button class="btn" type="submit">Confirm sign-up</button><button type="button" class="btn2" data-rlink="'+id+'">Back to details</button></div></form></div>'}
+  $('evdlg').innerHTML=h;if(!$('evdlg').open)$('evdlg').showModal();$('evdT').focus()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-rsu]');if(b)openRSignup(+b.dataset.rsu)});
+$('evdlg').addEventListener('click',function(e){var c=e.target.closest('[data-cancelrsu]');if(c){var id=+c.dataset.cancelrsu;delete RSU[id];persistRSU();openResource(id);render()}});
+$('evdlg').addEventListener('submit',function(e){if(e.target.id!=='rsform')return;e.preventDefault();
+  var id=+e.target.dataset.id,nm=$('rs-name'),ml=$('rs-mail'),tl=$('rs-tel'),ok=true;
+  function chk(el,eid,bad,msg){$(eid).textContent=bad?msg:'';el.setAttribute('aria-invalid',bad);if(bad)ok=false}
+  chk(nm,'e-rs-name',nm.value.trim().length<2,'Enter your full name.');
+  chk(ml,'e-rs-mail',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ml.value),'Enter an email address like name@example.com.');
+  chk(tl,'e-rs-tel',!!tl.value.trim()&&(tl.value.match(/\d/g)||[]).length<10,'Enter a 10-digit phone number, or leave it blank.');
+  if(!ok){var bad=document.querySelector('#rsform [aria-invalid="true"]');if(bad)bad.focus();return}
+  RSU[id]={name:nm.value.trim(),email:ml.value.trim(),tel:tl.value.trim(),n:+$('rs-n').value,note:$('rs-note').value.trim()};persistRSU();openRSignup(id);render()});
+$("prevM").addEventListener("click",function(){cal.idx--;cal.sel=null;cal.all=false;renderCal()});
+$("nextM").addEventListener("click",function(){cal.idx++;cal.sel=null;cal.all=false;renderCal()});
+$("calBody").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=+b.dataset.d;cal.sel=cal.sel===d?null:d;cal.all=false;renderCal();var nb=document.querySelector('.cal .has[data-d="'+d+'"]');if(nb)nb.focus()});
+$("evHead").addEventListener("click",function(e){if(e.target.id==="evclear"||e.target.id==="evhide"){cal.sel=null;cal.all=false;renderCal()}});
+$("evlist").addEventListener("click",function(e){if(e.target.id==="evall"){cal.all=true;cal.sel=null;renderCal()}});
+$("evdlg").addEventListener("click",function(e){var d=$("evdlg");if(e.target===d||e.target.closest("[data-close]")){d.close();return}
+  var rl=e.target.closest("[data-rlink]");if(rl){openResource(+rl.dataset.rlink);return}
+  var ev=e.target.closest("[data-evid]");if(ev){openEvent(+ev.dataset.evid);return}
+  var g=e.target.closest("[data-gocal]");if(g){d.close();showOnCal(+g.dataset.y,+g.dataset.mo,+g.dataset.d)}});
+document.addEventListener("click",function(e){var b=e.target.closest(".ev-open:not(.res-open)");if(b){openEvent(+b.dataset.id);return}
+  var rb=e.target.closest(".res-open");if(rb){openResource(+rb.dataset.rid);return}
+  var c=e.target.closest(".ev[data-id]");if(c&&!e.target.closest("button,a")){openEvent(+c.dataset.id);return}
+  var rc=e.target.closest(".item[data-rid]");if(rc&&!e.target.closest("button,a"))openResource(+rc.dataset.rid)});
+$("legend").innerHTML=Object.keys(CATS).map(function(k){return '<li><i style="--dc:var('+CATS[k].c+')"></i>'+CATS[k].n+'</li>'}).join("");
+renderCal();
+$("f-cat").innerHTML=Object.keys(CATS).map(function(k){return '<option value="'+k+'">'+CATS[k].n+'</option>'}).join("");
+$("rform").addEventListener("submit",function(e){e.preventDefault();var ok=true,nm=$("f-name"),ds=$("f-desc"),ml=$("f-mail");
+  function chk(el,id,bad,msg){$(id).textContent=bad?msg:"";el.setAttribute("aria-invalid",bad);if(bad)ok=false}
+  chk(nm,"e-name",!nm.value.trim(),"Enter the organization’s name.");
+  chk(ds,"e-desc",ds.value.trim().length<10,"Describe what they offer in at least 10 characters.");
+  chk(ml,"e-mail",!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ml.value),"Enter an email address like name@example.com.");
+  if(!ok){$("f-ok").innerHTML="";return}
+  var nv=nm.value.trim(),tp=$("f-cat").value;
+  $("f-ok").innerHTML='<div class="ok"><strong>Thank you for the suggestion!</strong> “'+esc(nv)+'” was submitted for review. If it is approved, it will be added to the directory.</div>';
+  $("rform").reset();
+  $("evdlg").style.setProperty("--cc","var("+CATS[tp].c+")");
+  $("evdlg").innerHTML='<div class="dlg-in"><button type="button" class="dlg-x" data-close aria-label="Close message">×</button><h2 id="evdT">Thank you!</h2><p>“'+esc(nv)+'” was submitted for review under <strong>'+CATS[tp].n+'</strong>. If it is approved, we’ll add it to the directory.</p><div class="row"><button type="button" class="btn" data-close>Close</button></div></div>';
+  if(!$("evdlg").open)$("evdlg").showModal()});
+$("rform").addEventListener("input",function(){$("f-ok").innerHTML=""});
+var th=$("theme");
+th.addEventListener("click",function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  r.dataset.theme=dark?"light":"dark";th.textContent=dark?"Dark mode":"Light mode";th.setAttribute("aria-pressed",!dark)});
+(function(){var n=new Date();$("monthnote").innerHTML="Events and sign-ups in this section are for <strong>"+MN[n.getMonth()]+" "+n.getFullYear()+"</strong> only. For other months, use the <a href=\"#events\">events calendar</a>."})();
+render();
+</script>
+</body>
+</html>
